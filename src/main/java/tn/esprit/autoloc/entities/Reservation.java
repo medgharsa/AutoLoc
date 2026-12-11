@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -28,16 +29,19 @@ public class Reservation {
     private StatutReservation statut;
 
     // N Reservation -> 1 Client
+    @JsonIgnoreProperties({"reservations", "hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id")
     private Client client;
 
     // N Reservation -> 1 Vehicule
+    @JsonIgnoreProperties({"reservations", "maintenances", "hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vehicule_id")
     private Vehicule vehicule;
 
     // 1 Reservation <-> 1 Contrat
+    @JsonIgnoreProperties({"reservation", "hibernateLazyInitializer", "handler"})
     @OneToOne(mappedBy = "reservation", fetch = FetchType.LAZY)
     private Contrat contrat;
 }

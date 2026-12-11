@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -39,6 +40,7 @@ public class Vehicule {
     private StatutVehicule statut;
 
     // N Vehicule -> 1 Agence
+    @JsonIgnoreProperties({"vehicules", "employees", "hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "agence_id")
     private Agence agence;
@@ -53,10 +55,12 @@ public class Vehicule {
     private List<Equipement> equipements;
 
     // 1 Vehicule -> N Maintenance (cascade PERSIST)
+    @JsonIgnoreProperties({"vehicule"})
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Maintenance> maintenances;
 
     // 1 Vehicule -> N Reservation
+    @JsonIgnoreProperties({"vehicule"})
     @OneToMany(mappedBy = "vehicule", fetch = FetchType.LAZY)
     private List<Reservation> reservations;
 }

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -29,11 +30,13 @@ public class Contrat {
     private boolean valide;
 
     // 1 Contrat <-> 1 Reservation
+    @JsonIgnoreProperties({"contrat", "hibernateLazyInitializer", "handler"})
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reservation_id", unique = true)
     private Reservation reservation;
 
     // 1 Contrat -> N Paiement (cascade ALL : suppression en cascade)
+    @JsonIgnoreProperties({"contrat"})
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Paiement> paiements;
 }

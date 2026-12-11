@@ -35,6 +35,7 @@ public class Agence {
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     private List<Vehicule> vehicules;
 
+    @JsonIgnoreProperties({"agence"})
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     private List<Employee> employees;
 }

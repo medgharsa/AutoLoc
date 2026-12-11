@@ -12,4 +12,6 @@ public interface IAgenceService {
     List<Agence> consulterAgences();
     Agence consulterAgenceById(long idAgence);
     void supprimerAgenceById(long idAgence);
+
+    List<Object[]> countVehiculesByAgence();
 }

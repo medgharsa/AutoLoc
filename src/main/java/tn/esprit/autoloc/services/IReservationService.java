@@ -11,4 +11,6 @@ public interface IReservationService {
     List<Reservation> consulterReservations();
     Reservation consulterReservationById(long idReservation);
     void supprimerReservationById(long idReservation);
+
+    List<Reservation> getReservationsByClient(Long idClient);
 }

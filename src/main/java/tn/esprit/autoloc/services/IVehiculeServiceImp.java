@@ -1,5 +1,9 @@
 package tn.esprit.autoloc.services;
 
+import tn.esprit.autoloc.entities.StatutVehicule;
+
+import java.math.BigDecimal;
+
 import lombok.AllArgsConstructor;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -97,7 +101,7 @@ public class IVehiculeServiceImp implements IVehiculeService {
      * Question 3 : rapport généré chaque lundi à 09h00
      * (cron Spring : seconde minute heure jour-du-mois mois jour-de-la-semaine).
      */
-   @Scheduled(cron = "*/10 * * * * *")
+   @Scheduled(cron = "0 0 9 * * MON")
     public void genererRapportVehicules() {
         List<Vehicule> vehicules = vehiculeRepository.findAll();
         int total = vehicules.size();
@@ -105,5 +109,37 @@ public class IVehiculeServiceImp implements IVehiculeService {
         System.out.println("Nombre total de véhicules : " + total);
         System.out.println("Généré le : " + LocalDateTime.now().format(FORMAT_DATE));
         System.out.println("==============================================");
+    }
+
+    // ===== Atelier JPQL =====
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    // ===== Atelier Keywords =====
+    @Override
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    @Override
+    public List<Vehicule> rechercherTarifSuperieur(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> rechercherDisponiblesParMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> rechercherDisponiblesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
 }

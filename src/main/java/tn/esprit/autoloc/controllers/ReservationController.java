@@ -37,4 +37,9 @@ public class ReservationController {
     public void deleteById(@PathVariable Long idReservation){
         reservationService.supprimerReservationById(idReservation);
     }
+
+    @GetMapping("/getByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient){
+        return reservationService.getReservationsByClient(idClient);
+    }
 }

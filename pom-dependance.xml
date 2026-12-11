@@ -1,0 +1,6 @@
+<!-- À ajouter dans <dependencies> de pom.xml (Spring Boot 4.x) -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-aspectj</artifactId>
+</dependency>
+<!-- Si Maven ne trouve pas cet artifact (Boot 3.x), utiliser : spring-boot-starter-aop -->

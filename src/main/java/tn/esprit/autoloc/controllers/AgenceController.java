@@ -42,4 +42,9 @@ public class AgenceController {
     public void deleteById(@PathVariable Long idAgence){
         agenceService.supprimerAgenceById(idAgence);
     }
+
+    @GetMapping("/countVehicules")
+    public List<Object[]> countVehiculesByAgence(){
+        return agenceService.countVehiculesByAgence();
+    }
 }

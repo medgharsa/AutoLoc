@@ -80,4 +80,9 @@ public class IAgenceServiceImp implements IAgenceService {
         System.out.println("[Suivi agences] Nombre total d'agences : " + agences.size());
         System.out.println("[Suivi agences] Date et heure de vérification : " + LocalDateTime.now().format(FORMAT_DATE));
     }
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
 }
